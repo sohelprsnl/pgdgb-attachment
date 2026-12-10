@@ -13,3 +13,5 @@ content:
       - { name: page-index, label: Home, type: file, path: index.html, format: code }
       - { name: page-report, label: Industry attachment report, type: file, path: industry-attachment-report.html, format: code }
       - { name: page-deck, label: Defense deck, type: file, path: defense-deck.html, format: code }
+      - { name: css-site, label: Shared styles, type: file, path: assets/site.css, format: code }
+      - { name: css-report, label: Report styles, type: file, path: assets/report.css, format: code }

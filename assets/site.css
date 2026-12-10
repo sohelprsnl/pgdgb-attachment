@@ -1,0 +1,62 @@
+/* PGD-GB Industry Attachment, shared styles.
+   Uses the same type and colour tokens as sohelprsnl.com, so this
+   section reads as part of the main site. */
+:root {
+  --ink: #0e1b2e; --navy: #1f3864; --gold: #c9a227; --gold-text: #806400;
+  --bg: #faf9f6; --tint: #f3f1eb; --surface: #ffffff;
+  --border: #e6e2d8; --border-soft: #eeebe3;
+  --text: #0e1b2e; --soft: #333a46; --muted: #5b6473;
+  --ok: #1a6e29; --ok-bg: #e3f2e6;
+  --sans: "Instrument Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono: "Geist Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans);
+       font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+       overflow-x: hidden; }
+table, .num { font-variant-numeric: tabular-nums; }
+img { max-width: 100%; }
+a { color: var(--navy); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- top bar, shared by all three pages ---------- */
+.topbar { background: var(--ink); color: #fff; }
+.topbar .in { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; gap: 16px;
+              padding: 12px calc(24px + env(safe-area-inset-right)) 12px calc(24px + env(safe-area-inset-left)); }
+.topbar .home { color: #fff; text-decoration: none; font-weight: 650; letter-spacing: -0.01em; white-space: nowrap; }
+.topbar.wide .in { max-width: none; }
+.topbar .home:hover { color: var(--gold); }
+.topbar nav { margin-left: auto; display: flex; gap: 2px; flex-wrap: nowrap; }
+.topbar nav a { white-space: nowrap; color: #c8d0dc; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; }
+.topbar nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.topbar nav a[aria-current="page"] { color: #fff; background: rgba(255,255,255,.12); }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+       border-radius: 8px; font: 600 15px/1 var(--sans); text-decoration: none; cursor: pointer;
+       border: 1.5px solid var(--navy); background: transparent; color: var(--navy);
+       transition: background .18s, color .18s; white-space: nowrap; }
+.btn:hover { background: var(--navy); color: #fff; }
+.btn.solid { background: var(--navy); color: #fff; }
+.btn.solid:hover { background: var(--ink); border-color: var(--ink); }
+.btn.gold { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.btn.gold:hover { background: #dab32e; border-color: #dab32e; }
+
+/* ---------- small label, used sparingly ---------- */
+.label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+footer.site { border-top: 1px solid var(--border); margin-top: 40px; padding: 18px 0 0;
+              font-size: 13.5px; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .topbar .in { padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); gap: 10px; }
+  .topbar nav a { font-size: 13.5px; padding: 6px 8px; }
+}
+@media (max-width: 400px) {
+  .topbar .home { font-size: 14.5px; }
+  .topbar nav a { font-size: 13px; padding: 5px 6px; }
+}
+@media print { .topbar, .no-print { display: none !important; } body { background: #fff; } }
